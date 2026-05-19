@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание задачи</title>
+</head>
+<body>
+<h1>Добавить новую задачу</h1>
+
+<form id="taskForm">
+    <label for="title">Заголовок:</label><br>
+    <input type="text" id="title" name="title" required><br><br>
+
+    <label for="description">Описание:</label><br>
+    <textarea id="description" name="description"></textarea><br><br>
+
+    <label for="dueDate">Срок выполнения:</label><br>
+    <input type="datetime-local" id="dueDate" name="dueDate"><br><br>
+
+    <button type="submit">Создать задачу</button>
+</form>
+
+<p id="message"></p>
+
+<script>
+    const form = document.getElementById('taskForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const task = {
+            title: form.title.value,
+            description: form.description.value,
+            dueDate: form.dueDate.value
+        };
+
+        const response = await fetch('/api/tasks', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(task)
+        });
+
+        if (response.ok) {
+            message.innerText = 'Задача успешно создана!';
+            form.reset();
+        } else {
+            message.innerText = 'Ошибка при создании задачи';
+        }
+    });
+</script>
+</body>
+</html>
