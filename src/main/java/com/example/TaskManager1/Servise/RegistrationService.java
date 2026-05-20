@@ -1,5 +1,6 @@
 package com.example.TaskManager1.Servise;
 
+import com.example.TaskManager1.Enum.Role;
 import com.example.TaskManager1.Model.Person;
 import com.example.TaskManager1.Repo.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +16,7 @@ public class RegistrationService {
     }
 
     public void register(Person person) {
+        person.setRole(Role.ROLE_USER);
         personRepository.save(person);
     }
 }
